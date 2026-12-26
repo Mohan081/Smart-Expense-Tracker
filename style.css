@@ -1,0 +1,288 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --success: #15803d;
+  --danger: #b91c1c;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 2rem 1rem;
+}
+
+#dashboard {
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem;
+}
+
+#page-title {
+  text-align: center;
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+#summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.amount {
+  font-size: 1.75rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+#total-balance { color: var(--success); }
+#total-expenses { color: var(--danger); }
+
+#expense-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+#add-expense-btn {
+  grid-column: 1 / -1;
+  min-height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#add-expense-btn:hover {
+  background: var(--primary-dark);
+}
+
+#transaction-list {
+  list-style: none;
+}
+
+#transaction-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#empty-message {
+  color: var(--muted);
+  text-align: center;
+}
+
+#transaction-list:not(:empty) + #empty-message {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  #summary,
+  #expense-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+/* Transaction Section */
+
+#transactions {
+    margin-top: 24px;
+}
+
+#transaction-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+#transaction-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+#transaction-list li:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* Transaction Details */
+
+#transaction-list li span {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+/* Delete Button */
+
+.delete-btn {
+    padding: 8px 14px;
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+    transform: scale(1.04);
+}
+
+.delete-btn:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 3px;
+}
+
+/* Mobile Transaction Layout */
+
+@media (max-width: 520px) {
+    #transaction-list li {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .delete-btn {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+    }
+}
+
+
+/* Responsive Improvements */
+
+/* Tablets */
+@media (max-width: 768px) {
+    body {
+        padding: 20px;
+    }
+
+    #dashboard {
+        max-width: 100%;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 520px) {
+    body {
+        padding: 12px;
+    }
+
+    #dashboard {
+        gap: 16px;
+    }
+
+    #page-title {
+        font-size: 1.6rem;
+    }
+
+    .card {
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    #summary {
+        grid-template-columns: 1fr;
+    }
+
+    #expense-form {
+        grid-template-columns: 1fr;
+    }
+
+    #transaction-list li {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    #transaction-list li span {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .delete-btn {
+        margin-left: auto;
+    }
+}
